@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Variables Galácticas: ¡Rescatá el Planeta Código!</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      margin: 0; padding: 0;
+    }
+    .container {
+      max-width: 800px; margin: 30px auto; padding: 24px;
+      background: rgba(22, 36, 56, 0.96);
+      border-radius: 18px; box-shadow: 0 8px 32px #000a;
+    }
+    h1, h2, h3 { color: #00ffe1; text-shadow: 0 2px 8px #0ef6, 0 1px 0 #000; }
+    .narrativa { background: #232c45e0; border-left: 6px solid #0cf; padding: 12px 18px; border-radius: 12px; margin-bottom: 20px; }
+    .desafio { background: #172040e0; border: 2px solid #00ffe1; border-radius: 12px; padding: 14px; margin-bottom: 24px; }
+    .btn {
+      background: #00ffe1; color: #0f2027; font-weight: bold; border: none;
+      padding: 8px 20px; border-radius: 8px; margin-top: 10px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover { background: #24f1b1; }
+    .insignia { display: inline-block; background: #4fffd7; color: #003c3c; padding: 6px 16px; border-radius: 24px; font-weight: bold; margin: 6px 0;}
+    .progreso-barra { background: #333b; border-radius: 16px; width: 100%; height: 20px; margin: 10px 0 20px 0; }
+    .progreso { background: #00ffe1; height: 100%; border-radius: 16px; width: 0%; transition: width 0.7s; }
+    footer { margin-top: 30px; text-align: center; color: #aaa; font-size: 0.95em;}
+    .video { text-align: center; margin: 18px 0 30px 0; }
+    a { color: #0ef; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Variables Galácticas: ¡Rescatá el Planeta Código!</h1>
+    <div>
+      <h3>Nivel:</h3>
+      <span class="insignia">Básico</span>
+      <span class="insignia">Individual</span>
+    </div>
+
+    <h2>🌠 Narrativa</h2>
+    <div class="narrativa">
+      <p>En el año 3077, la galaxia enfrenta su mayor amenaza: <b>Bugatron</b>, el virus más astuto del universo, hackeó el núcleo del planeta Código y desactivó todas sus variables. 
+      <br><br>
+      Solo vos, con tus habilidades recién adquiridas, podés restaurar el orden… ¡resolviendo los desafíos y devolviendo la energía a las variables galácticas!
+      </p>
+    </div>
+
+    <h2>🎯 Objetivo de Aprendizaje</h2>
+    <ul>
+      <li>Comprender el concepto de variable en programación.</li>
+      <li>Reconocer para qué se utilizan las variables.</li>
+      <li>Crear y modificar variables en un ejemplo simple.</li>
+    </ul>
+
+    <h2>🔑 Progresión</h2>
+    <div class="progreso-barra">
+      <div id="progreso" class="progreso"></div>
+    </div>
+    <span id="nivel" class="insignia">Cadete Galáctico</span>
+    <span id="puntos" class="insignia">Energía: 0 ⚡</span>
+    
+    <!-- === DESAFÍO 1 === -->
+    <div class="desafio">
+      <h3>Desafío 1: ¿Qué es una variable?</h3>
+      <p>
+        Una variable en programación es:<br>
+        <input type="radio" name="d1" id="d1a"> Un lugar para guardar datos que pueden cambiar.<br>
+        <input type="radio" name="d1" id="d1b"> Un tipo de robot espacial.<br>
+        <input type="radio" name="d1" id="d1c"> Un comando para apagar la computadora.<br>
+      </p>
+      <button class="btn" onclick="desafio1()">¡Responder!</button>
+      <div id="r1"></div>
+    </div>
+    
+    <!-- === DESAFÍO 2 === -->
+    <div class="desafio">
+      <h3>Desafío 2: Creá tu primera variable</h3>
+      <p>Completá el código para crear una variable que guarde la cantidad de energía de tu nave:</p>
+      <pre>let energia = <input id="inputD2" size="3" maxlength="3" placeholder="¿?">;</pre>
+      <button class="btn" onclick="desafio2()">¡Comprobar!</button>
+      <div id="r2"></div>
+    </div>
+    
+    <!-- === DESAFÍO 3 === -->
+    <div class="desafio">
+      <h3>Desafío 3: Cambiando el valor de una variable</h3>
+      <p>Si tu nave tiene <b>10</b> de energía y pasa por un campo magnético que le da <b>+15</b>, ¿cuánta energía tendrá ahora?</p>
+      <input id="inputD3" size="3" maxlength="3" placeholder="¿?">
+      <button class="btn" onclick="desafio3()">¡Enviar!</button>
+      <div id="r3"></div>
+    </div>
+    
+    <!-- === DESAFÍO FINAL === -->
+    <div class="desafio">
+      <h3>Desafío Final: ¡Liberá el planeta Código!</h3>
+      <p>Escribí una variable llamada <b>codigoSecreto</b> y asignale el valor <b>"galaxia2025"</b>. ¿Cómo quedaría en JavaScript?</p>
+      <input id="inputD4" size="28" placeholder='Ejemplo: let ... = "...";'>
+      <button class="btn" onclick="desafio4()">¡Desbloquear!</button>
+      <div id="r4"></div>
+    </div>
+
+    <!-- === COMPILADOR EMBEBIDO CON TRINKET.IO === -->
+    <h2>💻 Probá tu código en vivo</h2>
+    <div class="desafio">
+      <p>¡Experimentá con variables! Modificá el valor y hacé clic en "Run" para ver qué pasa:</p>
+      <iframe src="https://trinket.io/embed/html/2b5c84de2d" width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+      <small>
+        (Si no ves el editor, <a href="https://trinket.io/embed/html/2b5c84de2d" target="_blank" style="color:#0ef;">abrilo aquí</a>)
+      </small>
+    </div>
+    
+    <div id="final" style="display:none; text-align:center;">
+      <h2>🎉 ¡Misión Cumplida! 🎉</h2>
+      <p>¡Rescataste el planeta Código y obtuviste el rango de <b>Comandante Galáctico</b>!</p>
+      <img src="https://cdn.pixabay.com/photo/2012/04/14/15/12/space-34418_1280.png" width="130" alt="Comandante Galáctico">
+      <div class="insignia">¡Insignia desbloqueada!</div>
+    </div>
+    
+    <h2>📽 Video explicativo</h2>
+    <div class="video">
+      <!-- Pega tu video de YouTube aquí cuando lo tengas -->
+      <iframe width="360" height="215" src="https://www.youtube.com/embed/rvRrTCjwqZw?si=mcRuXtZ5jlgL5XDo" title="Explicación de Variables" frameborder="0" allowfullscreen></iframe>
+      <br>
+      <small>(Video demostrativo - cambiá por tu propio video cuando esté listo)</small>
+    </div>
+    
+    <h2>🛰 Recursos visuales</h2>
+    <img src="https://cdn.pixabay.com/photo/2016/03/31/20/42/space-1296097_1280.png" width="100" alt="Nave Espacial">
+    <img src="https://cdn.pixabay.com/photo/2012/04/11/15/37/alien-29055_1280.png" width="70" alt="Alien">
+    <img src="https://cdn.pixabay.com/photo/2013/07/12/12/57/astronaut-146890_1280.png" width="60" alt="Astronauta">
+    <br>
+    <small>Imágenes libres de <a href="https://pixabay.com/" style="color:#0ef;" target="_blank">Pixabay</a></small>
+    
+    <h2>🔒 Licencia</h2>
+    <p>
+      <img src="https://mirrors.creativecommons.org/presskit/icons/by-sa.svg" width="45" alt="CC BY-SA 4.0" style="vertical-align: middle;">
+      <br>
+      Este recurso se comparte bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#0ef;" target="_blank">Licencia Creative Commons CC BY-SA 4.0</a>.
+    </p>
+  </div>
+
+  <footer>
+    OA desarrollado por Silvio Fagúndez, 2025 · Narrativa y desafíos por ChatGPT 🤖
+  </footer>
+
+<script>
+  // Progresión y puntos
+  let puntos = 0;
+  let nivelActual = 1;
+  function actualizarProgreso() {
+    document.getElementById("puntos").innerText = `Energía: ${puntos} ⚡`;
+    let prog = Math.min((puntos/40)*100, 100);
+    document.getElementById("progreso").style.width = prog+"%";
+    if (puntos >= 40) {
+      document.getElementById("nivel").innerText = "Comandante Galáctico";
+      document.getElementById("final").style.display = "block";
+    } else if (puntos >= 20) {
+      document.getElementById("nivel").innerText = "Piloto Estelar";
+    }
+  }
+  function desafio1() {
+    let ok = document.getElementById("d1a").checked;
+    if (ok) {
+      document.getElementById("r1").innerHTML = "<b>¡Correcto! Sumás 10 de energía galáctica 🚀</b>";
+      if (puntos < 10) { puntos += 10; actualizarProgreso(); }
+    } else {
+      document.getElementById("r1").innerHTML = "💥 Incorrecto. Pista: no hay robots ni comandos para apagar la compu aquí.";
+    }
+  }
+  function desafio2() {
+    let val = document.getElementById("inputD2").value.trim();
+    if (val == "100") {
+      document.getElementById("r2").innerHTML = "<b>¡Muy bien! Creaste la variable con energía máxima 🌟 (+10)</b>";
+      if (puntos < 20) { puntos += 10; actualizarProgreso(); }
+    } else {
+      document.getElementById("r2").innerHTML = "Casi... Sugerencia: 'let energia = 100;'";
+    }
+  }
+  function desafio3() {
+    let val = document.getElementById("inputD3").value.trim();
+    if (val == "25") {
+      document.getElementById("r3").innerHTML = "<b>¡Exacto! Ahora tu nave tiene 25 de energía 🔋 (+10)</b>";
+      if (puntos < 30) { puntos += 10; actualizarProgreso(); }
+    } else {
+      document.getElementById("r3").innerHTML = "Nope. Sumá 10 + 15. ¿Cuánto da?";
+    }
+  }
+  function desafio4() {
+    let val = document.getElementById("inputD4").value.trim();
+    if (
+      val === 'let codigoSecreto = "galaxia2025";' ||
+      val === "let codigoSecreto = 'galaxia2025';"
+    ) {
+      document.getElementById("r4").innerHTML = "<b>¡Clave correcta! Liberaste el planeta y ganaste (+10)</b>";
+      if (puntos < 40) { puntos += 10; actualizarProgreso(); }
+    } else {
+      document.getElementById("r4").innerHTML = "Casi. Usá la sintaxis: let codigoSecreto = \"galaxia2025\";";
+    }
+  }
+</script>
+</body>
+</html>
