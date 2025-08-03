@@ -104,14 +104,37 @@
       <div id="r4"></div>
     </div>
 
-    <!-- === COMPILADOR EMBEBIDO CON TRINKET.IO === -->
+    <!-- === COMPILADOR EMBEBIDO CON JS.DO === -->
     <h2>💻 Probá tu código en vivo</h2>
     <div class="desafio">
-      <p>¡Experimentá con variables! Modificá el valor y hacé clic en "Run" para ver qué pasa:</p>
-      <iframe src="https://trinket.io/embed/html/2b5c84de2d" width="100%" height="400" frameborder="0" marginwidth="0" marginheight="0" allowfullscreen></iframe>
+      <p>¡Experimentá con variables! Escribí código, hacé clic en "Run" y mirá qué sucede:</p>
+      <!-- Espacio ampliado aquí -->
+      <iframe width="100%" height="950" src="https://js.do/"></iframe>
       <small>
-        (Si no ves el editor, <a href="https://trinket.io/embed/html/2b5c84de2d" target="_blank" style="color:#0ef;">abrilo aquí</a>)
+        (Si no ves el editor, <a href="https://js.do/" target="_blank" style="color:#0ef;">abrilo aquí</a>)
       </small>
+    </div>
+
+    <!-- === APARTADO DE DUDAS Y PREGUNTAS (PADLET) === -->
+    <h2>❓ Preguntas y Dudas</h2>
+    <div class="desafio">
+      <p>
+        ¿Tenés alguna duda sobre los desafíos, el código, o querés dejar una sugerencia?
+        Escribí tu pregunta en el Padlet y entre todos construiremos el conocimiento galáctico.
+      </p>
+      <!-- Tu Padlet embebido -->
+      <div class="padlet-embed" style="border:1px solid rgba(0,0,0,0.1);border-radius:2px;box-sizing:border-box;overflow:hidden;position:relative;width:100%;background:#F4F4F4">
+        <p style="padding:0;margin:0">
+          <iframe src="https://padlet.com/embed/gpqotdywxndl5d51" frameborder="0" allow="camera;microphone;geolocation;display-capture;clipboard-write" style="width:100%;height:608px;display:block;padding:0;margin:0"></iframe>
+        </p>
+        <div style="display:flex;align-items:center;justify-content:end;margin:0;height:28px">
+          <a href="https://padlet.com?ref=embed" style="display:block;flex-grow:0;margin:0;border:none;padding:0;text-decoration:none" target="_blank">
+            <div style="display:flex;align-items:center;">
+              <img src="https://padlet.net/embeds/made_with_padlet_2022.png" width="114" height="28" style="padding:0;margin:0;background:0 0;border:none;box-shadow:none" alt="Hecho con Padlet">
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
     
     <div id="final" style="display:none; text-align:center;">
@@ -123,31 +146,24 @@
     
     <h2>📽 Video explicativo</h2>
     <div class="video">
-      <!-- Pega tu video de YouTube aquí cuando lo tengas -->
-      <iframe width="360" height="215" src="https://www.youtube.com/embed/rvRrTCjwqZw?si=mcRuXtZ5jlgL5XDo" title="Explicación de Variables" frameborder="0" allowfullscreen></iframe>
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/lvZqr35h8c0?si=ZDAHeL0uYe2nO6gY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       <br>
-      <small>(Video demostrativo - cambiá por tu propio video cuando esté listo)</small>
+      
     </div>
     
-    <h2>🛰 Recursos visuales</h2>
-    <img src="https://cdn.pixabay.com/photo/2016/03/31/20/42/space-1296097_1280.png" width="100" alt="Nave Espacial">
-    <img src="https://cdn.pixabay.com/photo/2012/04/11/15/37/alien-29055_1280.png" width="70" alt="Alien">
-    <img src="https://cdn.pixabay.com/photo/2013/07/12/12/57/astronaut-146890_1280.png" width="60" alt="Astronauta">
-    <br>
-    <small>Imágenes libres de <a href="https://pixabay.com/" style="color:#0ef;" target="_blank">Pixabay</a></small>
     
-    <h2>🔒 Licencia</h2>
     <p>
-      <img src="https://mirrors.creativecommons.org/presskit/icons/by-sa.svg" width="45" alt="CC BY-SA 4.0" style="vertical-align: middle;">
+      
       <br>
-      Este recurso se comparte bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#0ef;" target="_blank">Licencia Creative Commons CC BY-SA 4.0</a>.
+      
+	Este recurso se comparte bajo <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#0ef;" target="_blank">Licencia Creative Commons CC BY-SA 4.0</a>.
+	<br>
+	<br>
+	OA desarrollado por Silvio Fagúndez, 2025
     </p>
   </div>
 
-  <footer>
-    OA desarrollado por Silvio Fagúndez, 2025 · Narrativa y desafíos por ChatGPT 🤖
-  </footer>
-
+  
 <script>
   // Progresión y puntos
   let puntos = 0;
@@ -191,15 +207,30 @@
     }
   }
   function desafio4() {
-    let val = document.getElementById("inputD4").value.trim();
-    if (
-      val === 'let codigoSecreto = "galaxia2025";' ||
-      val === "let codigoSecreto = 'galaxia2025';"
-    ) {
+    let val = document.getElementById("inputD4").value
+      .trim()
+      .replace(/\s+/g, " "); // normaliza espacios
+
+    // Acepta variantes razonables:
+    let validas = [
+      'let codigoSecreto = "galaxia2025";',
+      "let codigoSecreto = 'galaxia2025';",
+      'let codigoSecreto="galaxia2025";',
+      "let codigoSecreto='galaxia2025';",
+      'let codigoSecreto = "galaxia2025"',
+      "let codigoSecreto = 'galaxia2025'",
+      'let codigoSecreto="galaxia2025"',
+      "let codigoSecreto='galaxia2025'"
+    ];
+
+    // Elimina punto y coma final (por si lo omiten)
+    let valSinPuntoComa = val.endsWith(";") ? val.slice(0, -1) : val;
+
+    if (validas.includes(val) || validas.includes(valSinPuntoComa)) {
       document.getElementById("r4").innerHTML = "<b>¡Clave correcta! Liberaste el planeta y ganaste (+10)</b>";
       if (puntos < 40) { puntos += 10; actualizarProgreso(); }
     } else {
-      document.getElementById("r4").innerHTML = "Casi. Usá la sintaxis: let codigoSecreto = \"galaxia2025\";";
+      document.getElementById("r4").innerHTML = "Casi. Usá la sintaxis: <code>let codigoSecreto = \"galaxia2025\";</code>";
     }
   }
 </script>
